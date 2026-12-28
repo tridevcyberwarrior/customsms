@@ -1,0 +1,14 @@
+{
+  "functions": {
+    "api/index.py": { "maxDuration": 60 },
+    "api/scan.py": { "maxDuration": 60 }
+  },
+  "rewrites": [
+    { "source": "/webhook", "destination": "/api/index.py" },
+    { "source": "/", "destination": "/api/index.py" },
+    { "source": "/api/scan", "destination": "/api/scan.py" }
+  ],
+  "crons": [
+    { "path": "/api/scan", "schedule": "*/5 * * * *" }
+  ]
+}
